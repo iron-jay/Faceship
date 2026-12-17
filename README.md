@@ -343,17 +343,6 @@ Ubuntu 24.04 and older have no SDL 3 package. Build SDL 3.2 or newer from
 `libSDL3.so.0` beside the game (`game/target/release`), where the game looks first. Where the
 system has none, `sb4 build` puts the Steam client's own copy there, if Steam is installed.
 
-### SteamOS (Steam Deck)
-
-SteamOS keeps its system read-only, takes packages only with a password the Deck does not have
-at first, and loses them at its next update. So there the setup program installs nothing into
-the system: it fetches [Zig](https://ziglang.org) 0.14.1 (about 50 MB, checked against the
-checksum ziglang.org lists) into `build-tools/` in FaceShip's folder and builds with it. Zig's
-clang is the C compiler and linker. `build-tools/bin` also holds `ar`, `ranlib` and a
-`pkg-config` that knows only libudev, which comes from the system's own `libudev.so.1`. The setup
-program removes `build-tools/` once the build is done. In a checkout, `sh sb4.sh` and `sb4 build`
-use `build-tools/bin` when it is there.
-
 ```
 sh sb4.sh build                                   # builds the tools, then everything, from extracted/
 ```
@@ -382,6 +371,17 @@ What is different from Windows:
 - **VR.** OpenXR runtimes are found the Linux way: the file `XR_RUNTIME_JSON` names, else
   `active_runtime.x86_64.json` or `active_runtime.json` in `~/.config/openxr/1/`, then in
   `/etc/xdg/openxr/1/`. For example, Monado or SteamVR. It has not been tried with a headset.
+
+### SteamOS (Steam Deck)
+
+SteamOS keeps its system read-only, takes packages only with a password the Deck does not have
+at first, and loses them at its next update. So there the setup program installs nothing into
+the system: it fetches [Zig](https://ziglang.org) 0.14.1 (about 50 MB, checked against the
+checksum ziglang.org lists) into `build-tools/` in FaceShip's folder and builds with it. Zig's
+clang is the C compiler and linker. `build-tools/bin` also holds `ar`, `ranlib` and a
+`pkg-config` that knows only libudev, which comes from the system's own `libudev.so.1`. The setup
+program removes `build-tools/` once the build is done. In a checkout, `sh sb4.sh` and `sb4 build`
+use `build-tools/bin` when it is there.
 
 ## Playing
 
